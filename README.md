@@ -4,7 +4,7 @@ A web dashboard for a Mazak CNC machine at a precision machining company. It sho
 
 Built during my 12-week internship (Diploma in AI & Data Engineering, Nanyang Polytechnic).
 
-> **Note:** This repository is a project overview for my portfolio. Source code, machine data and anything confidential are not published. Where a confidential file is part of how the system works, a made-up example is shown instead.
+> **Note:** This repository is a project overview for my portfolio and contains only the dashboard frontend. Backend code, machine data and anything confidential are not published. Where a confidential file is part of how the system works, a made-up example is shown instead.
 
 ---
 
@@ -119,11 +119,25 @@ All changes were made without breaking the existing polling logic or data output
 - Make setup and configuration easier across different environments
 - Add more analytics to the dashboard
 
+## Frontend code
+
+The [`frontend/`](frontend) folder contains the React + Vite dashboard:
+
+```
+frontend/
+  src/App.jsx        Dashboard UI: Tool In Use, CCTV, Program Context, machine status
+  src/api.js         API calls to the server
+  client_api.py      Small Flask bridge that forwards /api requests to the machine-side server
+  vite.config.js     LAN binding (0.0.0.0) and /api proxy
+```
+
+It can't show live data without the machine-side server and the Mazak machine, which are not published. Network addresses are set with environment variables instead of being written in the code (`VITE_CCTV_URL` for the CCTV stream, `MAZAK_SERVER_IP` for the server).
+
 ## What's not included
 
 To protect the company, the following are not in this repository:
 
-- Source code (written for the company)
+- Backend code (the C++ program and Python server)
 - Mazak API files and login details
 - Machine and network addresses
 - Tool data, tool libraries and machine output files

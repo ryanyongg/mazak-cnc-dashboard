@@ -1,0 +1,23 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev:api": "py -3 .\\client_api.py",
+    "dev:ui": "vite --host 0.0.0.0 --port 5173",
+    "dev": "concurrently -k -n API,UI \"npm run dev:api\" \"wait-on tcp:127.0.0.1:5055 && npm run dev:ui\"",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.2.1",
+    "vite": "^7.3.0",
+    "wait-on": "^7.2.0"
+  }
+}
